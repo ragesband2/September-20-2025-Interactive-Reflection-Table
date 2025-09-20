@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Table with Visual Effects</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f0f8ff;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 15px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        th {
+            background-color: #4CAF50;
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        .image-container {
+            position: relative;
+            overflow: hidden;
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .hidden-image {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.5s ease;
+        }
+        
+        .show-image {
+            opacity: 1 !important;
+            transform: scale(1) !important;
+        }
+        
+        .text-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .show-text {
+            opacity: 1 !important;
+        }
+        
+        @keyframes hueRotation {
+            0% { filter: hue-rotate(0deg); }
+            25% { filter: hue-rotate(90deg); }
+            50% { filter: hue-rotate(180deg); }
+            75% { filter: hue-rotate(270deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+        
+        @keyframes glowEffect {
+            0% { box-shadow: 0 0 5px #fff; }
+            25% { box-shadow: 0 0 20px #ff6b6b; }
+            50% { box-shadow: 0 0 20px #4ecdc4; }
+            75% { box-shadow: 0 0 20px #45b7d8; }
+            100% { box-shadow: 0 0 5px #fff; }
+        }
+        
+        .animate-hue {
+            animation: hueRotation 2s ease infinite;
+        }
+        
+        .animate-glow {
+            animation: glowEffect 2s ease infinite;
+        }
+        
+        .voice-indicator {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #333;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 14px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .show-voice {
+            opacity: 1 !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Interactive Reflection Table</h1>
+        
+        <table id="reflectionTable">
+            <thead>
+                <tr>
+                    <th>Reflection</th>
+                    <th>Visual & Audio Experience</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr data-index="0">
+                    <td>Patawarin nyo po ako ama sa aking pagkakasala...</td>
+                    <td class="clickable-cell">Click to experience</td>
+                </tr>
+                <tr data-index="1">
+                    <td>Sapagkat pinasok ko na po yung tunay na katotohanan...</td>
+                    <td class="clickable-cell">Click to experience</td>
+                </tr>
+                <tr data-index="2">
+                    <td>Para makuha ko pala yung mga kaibigang babae na nagugustuhan ko...</td>
+                    <td class="clickable-cell">Click to experience</td>
+                </tr>
+                <tr data-index="3">
+                    <td>Papasok ko na po yung lugar sa puso nila...</td>
+                    <td class="clickable-cell">Click to experience</td>
+                </tr>
+                <tr data-index="4">
+                    <td>Yung polygamy kasi gusto ko nanggagaling sa kanila na may regrets ako...</td>
+                    <td class="clickable-cell">Click to experience</td>
+                </tr>
+                <tr data-index="5">
+                    <td>Kasi kapag may boyfriend yung mga yun ang hirap magmahal ng may sabit...</td>
+                    <td class="clickable-cell">Click to experience</td>
+                </tr>
+                <tr data-index="6">
+                    <td>Kasi ang gusto nina third party iwan si ex yoko pagdating ng araw...</td>
+                    <td class="clickable-cell">Click to experience</td>
+                </tr>
+                <tr data-index="7">
+                    <td>Magiging single ako habambuhay kasi kung dahil walang Veronica, Pearl at Reinalyn...</td>
+                    <td class="clickable-cell">Click to experience</td>
+                </tr>
+                <tr data-index="8">
+                    <td>Hindi ko alam kung pano magmahal ng tama kahawig kasi sila sa ngiti...</td>
+                    <td class="clickable-cell">Click to experience</td>
+                </tr>
+                <tr data-index="9">
+                    <td>Dating 2 exes ko na sina Angeline o di kaya sina Zaira...</td>
+                    <td class="clickable-cell">Click to experience</td>
+                </tr>
+                <tr data-index="10">
+                    <td>Mapatunayan kong nakamove on nako kasi kahawig sila sa mata...</td>
+                    <td class="clickable-cell">Click to experience</td>
+                </tr>
+                <tr data-index="11">
+                    <td>Mga exes ko in past. Gusto ko patunayan sa kanila...</td>
+                    <td class="clickable-cell">Click to experience</td>
+                </tr>
+                <tr data-index="12">
+                    <td>Magiging loyal ako sa mga 3 jowa na sinasabi nating love triangle...</td>
+                    <td class="clickable-cell">Click to experience</td>
+                </tr>
+                <tr data-index="13">
+                    <td>Panginoon kung tutulungan nyo po sila hilumin yung puso...</td>
+                    <td class="clickable-cell">Click to experience</td>
+                </tr>
+                <tr data-index="14">
+                    <td>Kung wasak sana maging faithful sila habambuhay...</td>
+                    <td class="clickable-cell">Click to experience</td>
+                </tr>
+                <tr data-index="15">
+                    <td>Kasi kapag broken hindi tapat yoko magcommit sila ng adultery...</td>
+                    <td class="clickable-cell">Click to experience</td>
+                </tr>
+                <tr data-index="16">
+                    <td>Kasi po Lord kasalanan po nila gusto ko yung mga anak ko...</td>
+                    <td class="clickable-cell">Click to experience</td>
+                </tr>
+                <tr data-index="17">
+                    <td>Mahal ko mga nanay ko para pagdating ng araw...</td>
+                    <td class="clickable-cell">Click to experience</td>
+                </tr>
+                <tr data-index="18">
+                    <td>Hindi kami nag-away away mahal ko talaga sila ng tapat e...</td>
+                    <td class="clickable-cell">Click to experience</td>
+                </tr>
+                <tr data-index="19">
+                    <td>Kasi kung may 3 exes na nanligaw sakin nun...</td>
+                    <td class="clickable-cell">Click to experience</td>
+                </tr>
+                <tr data-index="20">
+                    <td>Sobrang sakit sa puso yoko maging sampal ng regalo...</td>
+                    <td class="clickable-cell">Click to experience</td>
+                </tr>
+                <tr data-index="21">
+                    <td>Yoko pagdating ng araw 5 pentagon exes ako na may third parties...</td>
+                    <td class="clickable-cell">Click to experience</td>
+                </tr>
+                <tr data-index="22">
+                    <td>Sa kabila ng kabila. Tulungan nyo po ako sila manligaw...</td>
+                    <td class="clickable-cell">Click to experience</td>
+                </tr>
+                <tr data-index="23">
+                    <td>Para mabuo yung trust ko para sa pagsapit ng edad 30...</td>
+                    <td class="clickable-cell">Click to experience</td>
+                </tr>
+                <tr data-index="24">
+                    <td>Wala akong pagsisisihin dahil yung pagmamahal nila sakin...</td>
+                    <td class="clickable-cell">Click to experience</td>
+                </tr>
+                <tr data-index="25">
+                    <td>Ay tapat at sukli ng buo hindi wasak sa puso...</td>
+                    <td class="clickable-cell">Click to experience</td>
+                </tr>
+                <tr data-index="26">
+                    <td>Kung sa tinggin ko iiwan sila hindi nila gagawin yun...</td>
+                    <td class="clickable-cell">Click to experience</td>
+                </tr>
+                <tr data-index="27">
+                    <td>Hindi ko sila ibrebreak dahil mahal ko talaga sila...</td>
+                    <td class="clickable-cell">Click to experience</td>
+                </tr>
+                <tr data-index="28">
+                    <td>Sila ang gayuma sa utak at puso ko</td>
+                    <td class="clickable-cell">Click to experience</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="voice-indicator" id="voiceIndicator">Voice Active</div>
+
+    <script>
+        const texts = [
+            "Patawarin nyo po ako ama sa aking pagkakasala...",
+            "Sapagkat pinasok ko na po yung tunay na katotohanan...",
+            "Para makuha ko pala yung mga kaibigang babae na nagugustuhan ko...",
+            "Papasok ko na po yung lugar sa puso nila...",
+            "Yung polygamy kasi gusto ko nanggagaling sa kanila na may regrets ako...",
+            "Kasi kapag may boyfriend yung mga yun ang hirap magmahal ng may sabit...",
+            "Kasi ang gusto nina third party iwan si ex yoko pagdating ng araw...",
+            "Magiging single ako habambuhay kasi kung dahil walang Veronica, Pearl at Reinalyn...",
+            "Hindi ko alam kung pano magmahal ng tama kahawig kasi sila sa ngiti...",
+            "Dating 2 exes ko na sina Angeline o di kaya sina Zaira...",
+            "Mapatunayan kong nakamove on nako kasi kahawig sila sa mata...",
+            "Mga exes ko in past. Gusto ko patunayan sa kanila...",
+            "Magiging loyal ako sa mga 3 jowa na sinasabi nating love triangle...",
+            "Panginoon kung tutulungan nyo po sila hilumin yung puso...",
+            "Kung wasak sana maging faithful sila habambuhay...",
+            "Kasi kapag broken hindi tapat yoko magcommit sila ng adultery...",
+            "Kasi po Lord kasalanan po nila gusto ko yung mga anak ko...",
+            "Mahal ko mga nanay ko para pagdating ng araw...",
+            "Hindi kami nag-away away mahal ko talaga sila ng tapat e...",
+            "Kasi kung may 3 exes na nanligaw sakin nun...",
+            "Sobrang sakit sa puso yoko maging sampal ng regalo...",
+            "Yoko pagdating ng araw 5 pentagon exes ako na may third parties...",
+            "Sa kabila ng kabila. Tulungan nyo po ako sila manligaw...",
+            "Para mabuo yung trust ko para sa pagsapit ng edad 30...",
+            "Wala akong pagsisisihin dahil yung pagmamahal nila sakin...",
+            "Ay tapat at sukli ng buo hindi wasak sa puso...",
+            "Kung sa tinggin ko iiwan sila hindi nila gagawin yun...",
+            "Hindi ko sila ibrebreak dahil mahal ko talaga sila...",
+            "Sila ang gayuma sa utak at puso ko"
+        ];
+
+        const images = [
+            "https://picsum.photos/seed/reflection1/300/200.jpg",
+            "https://picsum.photos/seed/reflection2/300/200.jpg",
+            "https://picsum.photos/seed/reflection3/300/200.jpg",
+            "https://picsum.photos/seed/reflection4/300/200.jpg",
+            "https://picsum.photos/seed/reflection5/300/200.jpg",
+            "https://picsum.photos/seed/reflection6/300/200.jpg",
+            "https://picsum.photos/seed/reflection7/300/200.jpg",
+            "https://picsum.photos/seed/reflection8/300/200.jpg",
+            "https://picsum.photos/seed/reflection9/300/200.jpg",
+            "https://picsum.photos/seed/reflection10/300/200.jpg",
+            "https://picsum.photos/seed/reflection11/300/200.jpg",
+            "https://picsum.photos/seed/reflection12/300/200.jpg",
+            "https://picsum.photos/seed/reflection13/300/200.jpg",
+            "https://picsum.photos/seed/reflection14/300/200.jpg",
+            "https://picsum.photos/seed/reflection15/300/200.jpg",
+            "https://picsum.photos/seed/reflection16/300/200.jpg",
+            "https://picsum.photos/seed/reflection17/300/200.jpg",
+            "https://picsum.photos/seed/reflection18/300/200.jpg",
+            "https://picsum.photos/seed/reflection19/300/200.jpg",
+            "https://picsum.photos/seed/reflection20/300/200.jpg",
+            "https://picsum.photos/seed/reflection21/300/200.jpg",
+            "https://picsum.photos/seed/reflection22/300/200.jpg",
+            "https://picsum.photos/seed/reflection23/300/200.jpg",
+            "https://picsum.photos/seed/reflection24/300/200.jpg",
+            "https://picsum.photos/seed/reflection25/300/200.jpg",
+            "https://picsum.photos/seed/reflection26/300/200.jpg",
+            "https://picsum.photos/seed/reflection27/300/200.jpg",
+            "https://picsum.photos/seed/reflection28/300/200.jpg",
+            "https://picsum.photos/seed/reflection29/300/200.jpg"
+        ];
+
+        // Initialize speech synthesis
+        const synth = window.speechSynthesis;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const cells = document.querySelectorAll('.clickable-cell');
+            
+            cells.forEach((cell, index) => {
+                cell.addEventListener('click', function() {
+                    const rowIndex = this.closest('tr').dataset.index;
+                    
+                    // Reset previous active cell if any
+                    resetActiveCell();
+                    
+                    // Show image and text overlay
+                    showImageAndText(rowIndex);
+                    
+                    // Apply visual effects
+                    applyEffects(this);
+                    
+                    // Speak the text
+                    speakText(texts[rowIndex]);
+                    
+                    // Show voice indicator
+                    showVoiceIndicator();
+                });
+            });
+        });
+
+        function resetActiveCell() {
+            const activeCells = document.querySelectorAll('.active-cell');
+            activeCells.forEach(cell => {
+                cell.classList.remove('active-cell');
+                cell.querySelector('.hidden-image').classList.remove('show-image');
+                cell.querySelector('.text-overlay').classList.remove('show-text');
+                cell.classList.remove('animate-hue', 'animate-glow');
+            });
+        }
+
+        function showImageAndText(index) {
+            const row = document.querySelector(`tr[data-index="${index}"]`);
+            const cell = row.querySelector('.clickable-cell');
+            const imageContainer = cell.querySelector('.image-container') || createImageContainer(cell);
+            
+            // Set image source
+            const img = imageContainer.querySelector('.hidden-image');
+            img.src = images[index];
+            
+            // Show image and text
+            setTimeout(() => {
+                img.classList.add('show-image');
+                imageContainer.querySelector('.text-overlay').textContent = texts[index];
+                imageContainer.querySelector('.text-overlay').classList.add('show-text');
+            }, 100);
+            
+            cell.classList.add('active-cell');
+        }
+
+        function createImageContainer(cell) {
+            const container = document.createElement('div');
+            container.className = 'image-container';
+            
+            const img = document.createElement('img');
+            img.className = 'hidden-image';
+            img.alt = 'Reflection Image';
+            
+            const textOverlay = document.createElement('div');
+            textOverlay.className = 'text-overlay';
+            
+            container.appendChild(img);
+            container.appendChild(textOverlay);
+            cell.innerHTML = '';
+            cell.appendChild(container);
+            
+            return container;
+        }
+
+        function applyEffects(cell) {
+            // Remove existing effects first
+            cell.classList.remove('animate-hue', 'animate-glow');
+            
+            // Add new effects after a short delay
+            setTimeout(() => {
+                cell.classList.add('animate-hue');
+                
+                setTimeout(() => {
+                    cell.classList.remove('animate-hue');
+                    cell.classList.add('animate-glow');
+                }, 2000);
+            }, 500);
+        }
+
+        function speakText(text) {
+            // Cancel any ongoing speech
+            synth.cancel();
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = 0.8; // Slower rate for better understanding
+            utterance.pitch = 1;
+            utterance.volume = 1;
+            
+            // Wait for speech to finish before allowing next interaction
+            utterance.onend = function() {
+                setTimeout(resetActiveCell, 1000);
+            };
+            
+            synth.speak(utterance);
+        }
+
+        function showVoiceIndicator() {
+            const indicator = document.getElementById('voiceIndicator');
+            indicator.classList.add('show-voice');
+            
+            setTimeout(() => {
+                indicator.classList.remove('show-voice');
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
